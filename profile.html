@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>유소희 — 커리어 프로파일</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --bg:       #07070f;
+      --surface:  #0f1420;
+      --surface2: #161e2e;
+      --border:   #1e2d45;
+      --blue:     #2563eb;
+      --blue2:    #3b82f6;
+      --glow:     rgba(37,99,235,.35);
+      --text:     #f0f4ff;
+      --text2:    #8fa3c0;
+      --text3:    #506180;
+      --gold:     #f59e0b;
+      --green:    #10b981;
+      --ko: 'Noto Sans KR', sans-serif;
+      --en: 'Inter', sans-serif;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--ko);
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* ── DECK SHELL ── */
+    .deck {
+      width: 100%;
+      height: 100dvh;
+      position: relative;
+    }
+
+    /* ── SLIDES ── */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 80px;
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity .45s cubic-bezier(.4,0,.2,1), transform .45s cubic-bezier(.4,0,.2,1);
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: none;
+      pointer-events: all;
+    }
+    .slide.exit {
+      opacity: 0;
+      transform: translateX(-60px);
+    }
+
+    /* ── SLIDE NUMBERS / NAV ── */
+    .hud {
+      position: fixed;
+      bottom: 32px;
+      left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      z-index: 50;
+    }
+    .hud-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text2);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all .2s;
+      font-size: 18px;
+    }
+    .hud-btn:hover { border-color: var(--blue); color: var(--blue2); background: rgba(37,99,235,.1); }
+    .hud-btn:disabled { opacity: .3; cursor: default; }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all .25s;
+    }
+    .dot.active {
+      background: var(--blue2);
+      width: 20px;
+      border-radius: 3px;
+    }
+
+    .slide-counter {
+      font-family: var(--en);
+      font-size: 12px;
+      color: var(--text3);
+      letter-spacing: .1em;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    /* ── TOP LABEL ── */
+    .slide-label {
+      font-family: var(--en);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--blue2);
+      margin-bottom: 18px;
+    }
+
+    /* ── TYPOGRAPHY HELPERS ── */
+    .hero-name {
+      font-size: clamp(52px, 6vw, 88px);
+      font-weight: 900;
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .hero-name span { color: var(--blue2); }
+
+    .title-xl {
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .title-xl .hl { color: var(--blue2); }
+
+    .lead {
+      font-size: clamp(16px, 1.8vw, 20px);
+      color: var(--text2);
+      line-height: 1.8;
+      max-width: 680px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(37,99,235,.15);
+      color: var(--blue2);
+      border: 1px solid rgba(37,99,235,.25);
+    }
+    .tag.gold { background: rgba(245,158,11,.15); color: var(--gold); border-color: rgba(245,158,11,.3); }
+    .tag.green { background: rgba(16,185,129,.15); color: var(--green); border-color: rgba(16,185,129,.3); }
+
+    /* ── BG DECO ── */
+    .slide-deco {
+      position: absolute;
+      right: -120px; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--en);
+      font-size: 320px;
+      font-weight: 900;
+      color: rgba(37,99,235,.04);
+      pointer-events: none;
+      line-height: 1;
+      letter-spacing: -.05em;
+      z-index: 0;
+    }
+
+    .content { position: relative; z-index: 1; }
+
+    /* ── SLIDE 1: TITLE ── */
+    #s1 { background: radial-gradient(ellipse 70% 60% at 20% 50%, rgba(37,99,235,.12) 0%, transparent 70%); }
+    .s1-sub {
+      font-size: clamp(15px, 1.6vw, 18px);
+      color: var(--text2);
+      font-weight: 500;
+      margin-bottom: 32px;
+      letter-spacing: .02em;
+    }
+    .s1-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
+    .s1-stat-row { display: flex; gap: 48px; }
+    .s1-stat-num {
+      font-family: var(--en);
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1;
+    }
+    .s1-stat-num span { font-size: 20px; color: var(--blue2); font-family: var(--ko); }
+    .s1-stat-lbl { font-size: 12px; color: var(--text3); margin-top: 4px; }
+
+    /* ── SLIDE 2: CAREER JOURNEY ── */
+    #s2 .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 36px;
+    }
+    .journey-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .journey-item::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      right: -50%;
+      height: 2px;
+      background: linear-gradient(to right, var(--blue), rgba(37,99,235,.2));
+    }
+    .journey-item:last-child::before { display: none; }
+
+    .journey-dot {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    .journey-item.current .journey-dot {
+      background: rgba(37,99,235,.2);
+      border-color: var(--blue);
+      box-shadow: 0 0 16px var(--glow);
+    }
+    .journey-body { text-align: center; padding: 0 8px; }
+    .journey-co {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .journey-item.current .journey-co { color: var(--blue2); }
+    .journey-role {
+      font-size: 11px;
+      color: var(--text3);
+      line-height: 1.5;
+    }
+    .journey-badge {
+      margin-bottom: 8px;
+    }
+
+    /* ── SLIDE 3: CORE COMPETENCY ── */
+    #s3 .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .comp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 18px;
+      transition: all .25s;
+    }
+    .comp-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 8px 32px var(--glow);
+      transform: translateY(-4px);
+    }
+    .comp-num {
+      font-family: var(--en);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue2);
+      letter-spacing: .1em;
+      margin-bottom: 10px;
+    }
+    .comp-icon { font-size: 28px; margin-bottom: 12px; }
+    .comp-title {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .comp-desc {
+      font-size: 11px;
+      color: var(--text3);
+      line-height: 1.7;
+    }
+
+    /* ── SLIDE 4: LECTURES ── */
+    #s4 .lec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .lec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .lec-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 16px;
+    }
+    .lec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lec-item {
+      font-size: 14px;
+      color: var(--text2);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .lec-item::before {
+      content: '·';
+      color: var(--blue2);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .lec-item strong { color: var(--text); font-weight: 700; }
+    .lec-highlight {
+      background: rgba(37,99,235,.08);
+      border: 1px solid rgba(37,99,235,.2);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--blue2);
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    /* ── SLIDE 5: ACTIVITIES & AWARDS ── */
+    #s5 .award-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 36px;
+    }
+    .award-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .award-icon { font-size: 32px; margin-bottom: 12px; }
+    .award-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .award-desc {
+      font-size: 13px;
+      color: var(--text3);
+      line-height: 1.65;
+    }
+    #s5 .extra-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    /* ── SLIDE 6: BOOKS ── */
+    #s6 .books-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 32px;
+    }
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      display: flex;
+      gap: 24px;
+    }
+    .book-cover-mini {
+      width: 80px;
+      min-width: 80px;
+      height: 112px;
+      border-radius: 4px 10px 10px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .book-cover-mini.blue { background: linear-gradient(135deg, #0f1a35, #1a2d5a); border: 1px solid rgba(37,99,235,.4); }
+    .book-cover-mini.dark { background: linear-gradient(135deg, #1a0f35, #2d1a5a); border: 1px solid rgba(120,80,255,.4); }
+
+    .book-meta { flex: 1; }
+    .book-type { margin-bottom: 8px; }
+    .book-title-mini {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .book-sub-mini {
+      font-size: 12px;
+      color: var(--text3);
+      line-height: 1.6;
+    }
+    .book-status {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: rgba(16,185,129,.15);
+      color: var(--green);
+      border: 1px solid rgba(16,185,129,.3);
+    }
+
+    /* ── SLIDE 7: PATTERN ── */
+    #s7 {
+      background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(37,99,235,.1) 0%, transparent 70%);
+    }
+    #s7 .pattern-quote {
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 700;
+      line-height: 1.7;
+      max-width: 760px;
+      color: var(--text);
+      margin-bottom: 40px;
+      position: relative;
+      padding-left: 28px;
+    }
+    #s7 .pattern-quote::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 4px; bottom: 4px;
+      width: 4px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, var(--blue), var(--blue2));
+    }
+    #s7 .pattern-steps {
+      display: flex;
+      gap: 0;
+      align-items: center;
+    }
+    .pstep {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      flex: 1;
+      text-align: center;
+    }
+    .pstep-num {
+      font-family: var(--en);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue2);
+      letter-spacing: .1em;
+      margin-bottom: 8px;
+    }
+    .pstep-label {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .pstep-arrow {
+      font-size: 20px;
+      color: var(--blue2);
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+
+    /* ── SLIDE 8: CONTACT ── */
+    #s8 {
+      background: radial-gradient(ellipse 80% 60% at 30% 60%, rgba(37,99,235,.1) 0%, transparent 70%);
+    }
+    #s8 .contact-big {
+      font-size: clamp(20px, 2.5vw, 32px);
+      font-weight: 700;
+      color: var(--text2);
+      margin-bottom: 44px;
+      line-height: 1.7;
+      max-width: 620px;
+    }
+    .contact-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--surface);
+      transition: all .2s;
+    }
+    .contact-chip:hover { border-color: var(--blue); color: var(--blue2); }
+    .contact-chip .icon { font-size: 20px; }
+    .chip-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--blue), var(--blue2));
+      transition: width .45s cubic-bezier(.4,0,.2,1);
+      z-index: 100;
+    }
+
+    /* ── KEYBOARD HINT ── */
+    .key-hint {
+      position: fixed;
+      top: 20px;
+      right: 28px;
+      font-family: var(--en);
+      font-size: 11px;
+      color: var(--text3);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      z-index: 50;
+    }
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--text3);
+      background: var(--surface);
+    }
+
+    /* ── LOGO FIXED ── */
+    .fixed-logo {
+      position: fixed;
+      top: 20px;
+      left: 28px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text2);
+      z-index: 50;
+      letter-spacing: -.01em;
+    }
+    .fixed-logo span { color: var(--blue2); }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="fixed-logo">유소희<span>.</span></div>
+
+<div class="key-hint">
+  <span class="kbd">←</span><span class="kbd">→</span> 슬라이드 이동
+</div>
+
+<div class="deck" id="deck">
+
+  <!-- ────────────────────────────────────────────── -->
+  <!-- SLIDE 1 · TITLE                               -->
+  <!-- ────────────────────────────────────────────── -->
+  <div class="slide active" id="s1">
+    <div class="slide-deco">YU</div>
+    <div class="content">
+      <p class="slide-label">Career Profile · 2026</p>
+      <h1 class="hero-name">유소희<span>.</span></h1>
+      <p class="s1-sub">20년 이상 금융·보험·IT·HRD·정보보안 다섯 개 산업의 경계를 넘어온<br />π형 커리어 전략가이자 커리어 아키텍트</p>
+      <div class="s1-badges">
+        <span class="tag">AI 시대 커리어 아키텍트</span>
+        <span class="tag">커리어 코치</span>
+        <span class="tag gold">금융감독원장상</span>
+        <span class="tag">HRD 전공</span>
+        <span class="tag">한양대 MBA 강의</span>
+      </div>
+      <div class="s1-stat-row">
+        <div>
+          <div class="s1-stat-num">20<span>년+</span></div>
+          <div class="s1-stat-lbl">멀티 인더스트리 경험</div>
+        </div>
+        <div>
+          <div class="s1-stat-num">5<span>개</span></div>
+          <div class="s1-stat-lbl">산업 도메인</div>
+        </div>
+        <div>
+          <div class="s1-stat-num">500<span>+</span></div>
+          <div class="s1-stat-lbl">커리어 멘토링</div>
+        </div>
+        <div>
+          <div class="s1-stat-num">2<span>권</span></div>
+          <div class="s1-stat-lbl">집필 중인 책</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────────────────── -->
+  <!-- SLIDE 2 · CAREER JOURNEY                      -->
+  <!-- ────────────────────────────────────────────── -->
+  <div class="slide" id="s2">
+    <div class="content" style="width:100%">
+      <p class="slide-label">Career Journey</p>
+      <h2 class="title-xl">직무명은 매번 달라졌다.<br /><span class="hl">반복해서 해온 일은 하나였다.</span></h2>
+
+      <div class="journey-grid">
+        <div class="journey-item">
+          <div class="journey-badge"><span class="tag">금융·분석</span></div>
+          <div class="journey-dot">🏦</div>
+          <div class="journey-body">
+            <div class="journey-co">한국신용평가정보</div>
+            <div class="journey-role">기업신용위험 분석<br />그룹 계열분석<br />산업리서치</div>
+          </div>
+        </div>
+
+        <div class="journey-item">
+          <div class="journey-badge"><span class="tag">보험·마케팅</span></div>
+          <div class="journey-dot">📊</div>
+          <div class="journey-body">
+            <div class="journey-co">동양생명 / 라이나 / PCA</div>
+            <div class="journey-role">금융상품 개발·마케팅<br />PB 세일즈 프로세스<br />개발</div>
+          </div>
+        </div>
+
+        <div class="journey-item">
+          <div class="journey-badge"><span class="tag">디지털 전환</span></div>
+          <div class="journey-dot">🚀</div>
+          <div class="journey-body">
+            <div class="journey-co">씨티은행</div>
+            <div class="journey-role">디지털 트랜스포메이션<br />소프트웨어 테스팅센터 설립<br />Korea Innovation Lab</div>
+          </div>
+        </div>
+
+        <div class="journey-item">
+          <div class="journey-badge"><span class="tag">HRD·조직개발</span></div>
+          <div class="journey-dot">🎓</div>
+          <div class="journey-body">
+            <div class="journey-co">씨티은행</div>
+            <div class="journey-role">거버넌스·조직설계<br />임직원 교육·HRD<br />평가 체계 설계</div>
+          </div>
+        </div>
+
+        <div class="journey-item current">
+          <div class="journey-badge"><span class="tag green">현재</span></div>
+          <div class="journey-dot">🔐</div>
+          <div class="journey-body">
+            <div class="journey-co">한국씨티은행</div>
+            <div class="journey-role">정보보안 정책·평가<br />IT 거버넌스<br />TPISA · AI 전환 현장</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────────────────── -->
+  <!-- SLIDE 3 · CORE COMPETENCY                     -->
+  <!-- ────────────────────────────────────────────── -->
+  <div class="slide" id="s3">
+    <div class="content" style="width:100%">
+      <p class="slide-label">Core Competencies</p>
+      <h2 class="title-xl">다섯 산업에서 쌓은<br /><span class="hl">다섯 가지 핵심 역량</span></h2>
+
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-num">01</div>
+          <div class="comp-icon">⚡</div>
+          <div class="comp-title">이노베이션 &<br />트랜스포메이션</div>
+          <div class="comp-desc">디지털 전환 이니셔티브 리드. 조직이 변화하는 방식을 현장에서 직접 설계·실행.</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-num">02</div>
+          <div class="comp-icon">🔐</div>
+          <div class="comp-title">정보보안 &<br />테크놀로지</div>
+          <div class="comp-desc">정보보안 정책·평가·IT 거버넌스. ISO 27001 · Citi CRS 기반 TPISA 수행.</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-num">03</div>
+          <div class="comp-icon">🌱</div>
+          <div class="comp-title">조직개발 &<br />HRD</div>
+          <div class="comp-desc">거버넌스·조직설계·임직원 교육·평가 체계 설계. HRD 전공 이론 기반.</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-num">04</div>
+          <div class="comp-icon">🔍</div>
+          <div class="comp-title">기업·산업분석 &<br />리서치</div>
+          <div class="comp-desc">기업신용위험·계열분석·기업실사·산업분석. 구조적 사고의 원천.</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-num">05</div>
+          <div class="comp-icon">📈</div>
+          <div class="comp-title">마케팅 &<br />세일즈</div>
+          <div class="comp-desc">금융상품 마케팅. PB 세일즈 프로세스 개발. 고객과 시장을 연결하는 언어.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────────────────── -->
+  <!-- SLIDE 4 · LECTURES                            -->
+  <!-- ────────────────────────────────────────────── -->
+  <div class="slide" id="s4">
+    <div class="slide-deco">강의</div>
+    <div class="content" style="width:100%">
+      <p class="slide-label">Lectures & Education</p>
+      <h2 class="title-xl">검증된 강의,<br /><span class="hl">현장에서 쌓은 콘텐츠</span></h2>
+
+      <div class="lec-grid">
+        <div class="lec-box">
+          <div class="lec-box-title">🎓 대학 강의</div>
+          <div class="lec-list">
+            <div class="lec-item"><strong>한양대 MBA</strong> — AI in Finance: Strategy, Innovation, Ethics</div>
+            <div class="lec-item"><strong>이화여대</strong> · 숙명여대 · 서울여대</div>
+            <div class="lec-item"><strong>중앙대</strong> · 경희대 · 다수 대학</div>
+            <div class="lec-item"><strong>JA Korea</strong> — 금융 메가트렌드 · 커리어 강의</div>
+            <div class="lec-item"><strong>이화-씨티 글로벌 금융아카데미</strong> — 강의 · 멘토</div>
+          </div>
+          <div class="lec-highlight">주요 주제: AI 시대 커리어 전략 · 금융 이노베이션 · 퍼스널 브랜딩</div>
+        </div>
+
+        <div class="lec-box">
+          <div class="lec-box-title">🏢 기업 강의</div>
+          <div class="lec-list">
+            <div class="lec-item"><strong>국민은행</strong> · IBK기업은행 · 우리은행</div>
+            <div class="lec-item"><strong>신한은행</strong> · KEB하나은행 · SC제일은행</div>
+            <div class="lec-item"><strong>부산은행</strong> · 농협은행</div>
+            <div class="lec-item"><strong>삼성증권</strong> · 삼성화재</div>
+            <div class="lec-item"><strong>현대자동차</strong> · 국내 주요 대기업</div>
+          </div>
+          <div class="lec-highlight">금융감독원장상 수상 — 1사1교 금융교육 공로 (2024)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────────────────── -->
+  <!-- SLIDE 5 · ACTIVITIES & AWARDS                 -->
+  <!-- ────────────────────────────────────────────── -->
+  <div class="slide" id="s5">
+    <div class="content" style="width:100%">
+      <p class="slide-label">Activities & Recognition</p>
+      <h2 class="title-xl">사회 활동 &<br /><span class="hl">수상 이력</span></h2>
+
+      <div class="award-grid">
+        <div class="award-card">
+          <div class="award-icon">🏆</div>
+          <div class="award-title">금융감독원장상</div>
+          <div class="award-desc">1사1교 금융교육 공로 수상. 금융 리터러시 증진에 대한 지속적 기여를 인정받았다.</div>
+        </div>
+        <div class="award-card">
+          <div class="award-icon">👩‍💼</div>
+          <div class="award-title">여성가족부 자문위원</div>
+          <div class="award-desc">여성인재아카데미 자문위원. 여성 커리어 개발 정책 및 프로그램 설계에 기여.</div>
+        </div>
+        <div class="award-card">
+          <div class="award-icon">🌐</div>
+          <div class="award-title">국가여성인재파이프라인</div>
+          <div class="award-desc">국가 여성인재 데이터베이스 등재. 사외이사·이사회 등 고위직 여성 인재 Pool.</div>
+        </div>
+        <div class="award-card">
+          <div class="award-icon">🏦</div>
+          <div class="award-title">씨티은행 내부 위원회</div>
+          <div class="award-desc">여성위원회 · 다양성위원회 · ESG 협의회 · 금융교육 아카데미 활동.</div>
+        </div>
+        <div class="award-card">
+          <div class="award-icon">🚀</div>
+          <div class="award-title">스타트업 인큐베이션</div>
+          <div class="award-desc">스타트업 인큐베이션 프로그램 디렉터·멘토. 초기 창업팀의 전략 수립을 지원.</div>
+        </div>
+        <div class="award-card">
+          <div class="award-icon">🎓</div>
+          <div class="award-title">한국장학재단 멘토링</div>
+          <div class="award-desc">장학재단 및 각 대학과 연계한 커리어 멘토링. 수백 명의 청년과 커리어 대화.</div>
+        </div>
+      </div>
+
+      <div class="extra-row" style="margin-top:20px;">
+        <span class="tag gold">금융감독원장상</span>
+        <span class="tag">여성가족부 자문위원</span>
+        <span class="tag">국가여성인재파이프라인</span>
+        <span class="tag">한양대 MBA 강의</span>
+        <span class="tag">HRD 전공</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────────────────── -->
+  <!-- SLIDE 6 · BOOKS IN PROGRESS                   -->
+  <!-- ────────────────────────────────────────────── -->
+  <div class="slide" id="s6">
+    <div class="slide-deco">책</div>
+    <div class="content" style="width:100%">
+      <p class="slide-label">Books in Progress</p>
+      <h2 class="title-xl">지금, 두 권의 책을<br /><span class="hl">동시에 쓰고 있다</span></h2>
+
+      <div class="books-grid">
+        <div class="book-card">
+          <div class="book-cover-mini blue">📘</div>
+          <div class="book-meta">
+            <div class="book-type"><span class="tag">5인 공동 저작</span></div>
+            <div class="book-title-mini">AX 레볼루션:<br />조직을 다시 설계하다</div>
+            <div class="book-sub-mini">
+              HRD 전문가·경영진 대상 조직 재설계 전략서.<br />
+              Galbraith Star Model · STS 이론 · Lewin 모델을 AI 전환(AX)에 적용.<br />
+              PART 2 본문 집필 담당.
+            </div>
+            <div class="book-status">✍️ 집필 진행 중</div>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="book-cover-mini dark">📗</div>
+          <div class="book-meta">
+            <div class="book-type"><span class="tag green">단독 저작</span></div>
+            <div class="book-title-mini">AX 레볼루션:<br />경계를 허무는 커리어 전략</div>
+            <div class="book-sub-mini">
+              5~15년차 직장인 대상 커리어 전략서.<br />
+              20년 경험을 바탕으로 "커리어 아키텍트"라는<br />새로운 인재상을 제시한다. 프롤로그 집필 중.
+            </div>
+            <div class="book-status">✍️ 프롤로그 집필 중</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px; display:flex; gap:16px; align-items:center;">
+        <div style="flex:1; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 24px;">
+          <div style="font-size:12px; color:var(--text3); font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;">브런치 (Kakao)</div>
+          <div style="font-size:15px; color:var(--text2); line-height:1.7;">커리어 성찰 콘텐츠 · 실제 직장 생활의 경험과 통찰 · 독자 공감 기반 글쓰기</div>
+        </div>
+        <div style="flex:1; background:rgba(37,99,235,.08); border:1px solid rgba(37,99,235,.2); border-radius:12px; padding:20px 24px;">
+          <div style="font-size:12px; color:var(--blue2); font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;">Next Step</div>
+          <div style="font-size:15px; color:var(--text2); line-height:1.7;">사외이사 포지셔닝 준비 · ISO 27001 Lead Auditor 취득 추진 · CISA / CGEIT 계획</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────────────────── -->
+  <!-- SLIDE 7 · THE PATTERN                         -->
+  <!-- ────────────────────────────────────────────── -->
+  <div class="slide" id="s7">
+    <div class="slide-deco">∞</div>
+    <div class="content" style="max-width:860px;">
+      <p class="slide-label">The Pattern</p>
+      <h2 class="title-xl" style="margin-bottom:32px;">이 모든 경력을 관통하는<br /><span class="hl">하나의 패턴</span></h2>
+
+      <div class="pattern-quote">
+        산업이 바뀌고 직무명이 바뀌어도 반복해서 해온 일이 있다.<br />
+        기존 방식이 더 이상 작동하지 않는 지점을 발견하고,<br />
+        그 원인을 구조적으로 파고들고,<br />
+        교육·정책·프로세스로 정리해 조직에 안착시키고,<br />
+        다시 사람들에게 전파하는 것.<br />
+        <strong style="color:var(--text);">이것이 유소희의 역할 언어다.</strong>
+      </div>
+
+      <div class="pattern-steps">
+        <div class="pstep">
+          <div class="pstep-num">STEP 01</div>
+          <div class="pstep-label">문제 발견<br /><span style="font-size:11px;color:var(--text3);font-weight:400;">기존 방식이 작동 안 하는 지점</span></div>
+        </div>
+        <div class="pstep-arrow">→</div>
+        <div class="pstep">
+          <div class="pstep-num">STEP 02</div>
+          <div class="pstep-label">구조 분석<br /><span style="font-size:11px;color:var(--text3);font-weight:400;">원인을 구조적으로 파고들기</span></div>
+        </div>
+        <div class="pstep-arrow">→</div>
+        <div class="pstep">
+          <div class="pstep-num">STEP 03</div>
+          <div class="pstep-label">재설계<br /><span style="font-size:11px;color:var(--text3);font-weight:400;">교육·정책·프로세스로 정리</span></div>
+        </div>
+        <div class="pstep-arrow">→</div>
+        <div class="pstep">
+          <div class="pstep-num">STEP 04</div>
+          <div class="pstep-label">전파<br /><span style="font-size:11px;color:var(--text3);font-weight:400;">조직 안착 → 사람들에게 확산</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────────────────────── -->
+  <!-- SLIDE 8 · CONTACT                             -->
+  <!-- ────────────────────────────────────────────── -->
+  <div class="slide" id="s8">
+    <div class="slide-deco">→</div>
+    <div class="content">
+      <p class="slide-label">Contact</p>
+      <h2 class="title-xl">함께<br /><span class="hl">시작해볼까요?</span></h2>
+
+      <p class="contact-big">
+        코칭 문의, 강의 요청, 협업 제안.<br />
+        당신의 이야기를 들을 준비가 되어 있습니다.
+      </p>
+
+      <div class="contact-row">
+        <a class="contact-chip" href="mailto:sohee.yu@gmail.com">
+          <span class="icon">✉️</span>
+          sohee.yu@gmail.com
+        </a>
+        <a class="contact-chip" href="#">
+          <span class="icon">📝</span>
+          브런치 (Kakao)
+        </a>
+        <a class="contact-chip" href="#">
+          <span class="icon">💼</span>
+          LinkedIn
+        </a>
+      </div>
+
+      <div class="chip-row">
+        <span class="tag">1:1 커리어 코칭</span>
+        <span class="tag">그룹 워크숍</span>
+        <span class="tag">기업 강의</span>
+        <span class="tag gold">책 출간 알림</span>
+        <span class="tag green">협업·인터뷰</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- ── HUD ── -->
+<div class="hud">
+  <button class="hud-btn" id="btnPrev" disabled aria-label="이전 슬라이드">←</button>
+  <div class="dots" id="dots"></div>
+  <button class="hud-btn" id="btnNext" aria-label="다음 슬라이드">→</button>
+  <span class="slide-counter" id="slideCounter">1 / 8</span>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dots   = document.getElementById('dots');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const counter = document.getElementById('slideCounter');
+  const bar     = document.getElementById('progressBar');
+  const TOTAL   = slides.length;
+  let current   = 0;
+  let animating = false;
+
+  /* build dots */
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dots.appendChild(d);
+  });
+
+  function goTo(next) {
+    if (animating || next === current || next < 0 || next >= TOTAL) return;
+    animating = true;
+
+    const prev = current;
+    slides[prev].classList.remove('active');
+    slides[prev].classList.add('exit');
+
+    slides[next].classList.add('active');
+    current = next;
+
+    setTimeout(() => {
+      slides[prev].classList.remove('exit');
+      animating = false;
+    }, 460);
+
+    updateHUD();
+  }
+
+  function updateHUD() {
+    dots.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${TOTAL}`;
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === TOTAL - 1;
+    bar.style.width  = `${((current + 1) / TOTAL) * 100}%`;
+  }
+
+  btnPrev.addEventListener('click', () => goTo(current - 1));
+  btnNext.addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+  });
+
+  /* touch swipe */
+  let touchX = 0;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = touchX - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 50) dx > 0 ? goTo(current + 1) : goTo(current - 1);
+  }, { passive: true });
+
+  updateHUD();
+</script>
+</body>
+</html>
